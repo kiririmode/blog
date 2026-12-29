@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="1010" viewBox="0 0 880 1010"><rect width="880" height="1010" fill="#fff"/><defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f2328"/></marker></defs>
+<rect x="16" y="16" width="848" height="574" rx="6" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5"/>
+<text x="34" y="44" font-size="17" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#1f2328" text-anchor="start" font-weight="700">ホスト（macOS）</text>
+<rect x="36" y="64" width="296" height="160" rx="6" fill="#fff" stroke="#57606a" stroke-width="1.5"/>
+<text x="52" y="92" font-size="18" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#1f2328" text-anchor="start" font-weight="700">Claude Code</text>
+<text x="52" y="118" font-size="14" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#57606a" text-anchor="start">Skill の起動時に発火する hook</text>
+<text x="52" y="146" font-size="15" font-family="Menlo, Consolas, monospace" fill="#1f2328" text-anchor="start">UserPromptExpansion</text>
+<text x="52" y="172" font-size="15" font-family="Menlo, Consolas, monospace" fill="#1f2328" text-anchor="start">PostToolUse</text>
+<text x="164" y="172" font-size="14" font-family="Menlo, Consolas, monospace" fill="#57606a" text-anchor="start">matcher: Skill</text>
+<text x="52" y="204" font-size="14" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#57606a" text-anchor="start">async: true（完了を待たない）</text>
+<rect x="36" y="300" width="296" height="204" rx="6" fill="#fff" stroke="#b42318" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="52" y="328" font-size="16" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#1f2328" text-anchor="start" font-weight="700">hook の入力に含まれる項目</text>
+<text x="52" y="356" font-size="14" font-family="Menlo, Consolas, monospace" fill="#1f2328" text-anchor="start">prompt, command_args</text>
+<text x="52" y="381" font-size="14" font-family="Menlo, Consolas, monospace" fill="#1f2328" text-anchor="start">tool_input, tool_response</text>
+<text x="52" y="406" font-size="14" font-family="Menlo, Consolas, monospace" fill="#1f2328" text-anchor="start">session_id</text>
+<text x="52" y="431" font-size="14" font-family="Menlo, Consolas, monospace" fill="#1f2328" text-anchor="start">transcript_path, cwd</text>
+<text x="52" y="464" font-size="14" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#b42318" text-anchor="start">Skill 名と呼び出し方を除き、</text>
+<text x="52" y="485" font-size="14" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#b42318" text-anchor="start">parse-hook-input.sh で破棄する</text>
+<rect x="440" y="64" width="406" height="510" rx="6" fill="#fff" stroke="#57606a" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="458" y="92" font-size="16" font-family="Menlo, Consolas, monospace" fill="#1f2328" text-anchor="start" font-weight="700">record-skill-activation.sh</text>
+<text x="458" y="114" font-size="14" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#57606a" text-anchor="start">Skill の起動ごとに1プロセス</text>
+<rect x="462" y="132" width="362" height="84" rx="6" fill="#eaf2fd" stroke="#257de0" stroke-width="1.5"/>
+<text x="478" y="159" font-size="16" font-family="Menlo, Consolas, monospace" fill="#1f2328" text-anchor="start" font-weight="700">parse-hook-input.sh</text>
+<text x="478" y="182" font-size="14" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#1f2328" text-anchor="start">jq で Skill 名と呼び出し方を取り出す</text>
+<text x="478" y="203" font-size="14" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#57606a" text-anchor="start">Skill の起動でなければ何も出力しない</text>
+<rect x="462" y="292" width="362" height="84" rx="6" fill="#eaf2fd" stroke="#257de0" stroke-width="1.5"/>
+<text x="478" y="319" font-size="16" font-family="Menlo, Consolas, monospace" fill="#1f2328" text-anchor="start" font-weight="700">build-metric.sh</text>
+<text x="478" y="342" font-size="14" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#1f2328" text-anchor="start">jq で OTLP の metric を組み立てる</text>
+<text x="478" y="363" font-size="14" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#57606a" text-anchor="start">Sum、temporality は DELTA、値は 1</text>
+<rect x="462" y="452" width="362" height="84" rx="6" fill="#eaf2fd" stroke="#257de0" stroke-width="1.5"/>
+<text x="478" y="479" font-size="16" font-family="Menlo, Consolas, monospace" fill="#1f2328" text-anchor="start" font-weight="700">send-metric.sh</text>
+<text x="478" y="502" font-size="14" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#1f2328" text-anchor="start">curl で Collector に送る</text>
+<text x="478" y="523" font-size="14" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#57606a" text-anchor="start">タイムアウト2秒、再送なし</text>
+<path d="M332 174H460" fill="none" stroke="#1f2328" stroke-width="1.8" marker-end="url(#m)"/>
+<text x="346" y="162" font-size="14" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#1f2328" text-anchor="start">標準入力</text>
+<text x="346" y="196" font-size="14" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#1f2328" text-anchor="start">JSON</text>
+<path d="M520 216V290" fill="none" stroke="#1f2328" stroke-width="1.8" marker-end="url(#m)"/>
+<text x="536" y="248" font-size="14" font-family="Menlo, Consolas, monospace" fill="#1f2328" text-anchor="start">{"skill": "grilling",</text>
+<text x="536" y="268" font-size="14" font-family="Menlo, Consolas, monospace" fill="#1f2328" text-anchor="start">"trigger": "user-slash"}</text>
+<path d="M520 376V450" fill="none" stroke="#1f2328" stroke-width="1.8" marker-end="url(#m)"/>
+<text x="536" y="408" font-size="14" font-family="Menlo, Consolas, monospace" fill="#1f2328" text-anchor="start">claude_code.skill.activations</text>
+<text x="536" y="429" font-size="14" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#1f2328" text-anchor="start">（OTLP の JSON）</text>
+<rect x="16" y="672" width="848" height="322" rx="6" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5"/>
+<text x="846" y="700" font-size="17" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#1f2328" text-anchor="end" font-weight="700">Docker Compose（ブリッジネットワーク）</text>
+<path d="M643 536V632H190V718" fill="none" stroke="#1f2328" stroke-width="1.8" marker-end="url(#m)"/>
+<text x="206" y="622" font-size="14" font-family="Menlo, Consolas, monospace" fill="#1f2328" text-anchor="start" font-weight="700">POST http://127.0.0.1:4318/v1/metrics</text>
+<text x="206" y="654" font-size="14" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#1f2328" text-anchor="start">OTLP/HTTP（JSON）  属性: skill.name, trigger, standard_metrics</text>
+<rect x="36" y="720" width="310" height="252" rx="6" fill="#fff" stroke="#57606a" stroke-width="1.5"/>
+<text x="52" y="748" font-size="17" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#1f2328" text-anchor="start" font-weight="700">OpenTelemetry Collector</text>
+<text x="332" y="748" font-size="14" font-family="Menlo, Consolas, monospace" fill="#57606a" text-anchor="end">:4318</text>
+<rect x="52" y="762" width="278" height="29" rx="6" fill="#eaf2fd" stroke="#257de0" stroke-width="1.2"/>
+<text x="60" y="782" font-size="13" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#57606a" text-anchor="start">receiver</text>
+<text x="132" y="782" font-size="14" font-family="Menlo, Consolas, monospace" fill="#1f2328" text-anchor="start">otlp</text>
+<path d="M191 791V802" fill="none" stroke="#1f2328" stroke-width="1.8" marker-end="url(#m)"/>
+<rect x="52" y="803" width="278" height="29" rx="6" fill="#eaf2fd" stroke="#257de0" stroke-width="1.2"/>
+<text x="60" y="823" font-size="13" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#57606a" text-anchor="start">processor</text>
+<text x="132" y="823" font-size="14" font-family="Menlo, Consolas, monospace" fill="#1f2328" text-anchor="start">filter/activations</text>
+<path d="M191 832V843" fill="none" stroke="#1f2328" stroke-width="1.8" marker-end="url(#m)"/>
+<rect x="52" y="844" width="278" height="29" rx="6" fill="#eaf2fd" stroke="#257de0" stroke-width="1.2"/>
+<text x="60" y="864" font-size="13" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#57606a" text-anchor="start">processor</text>
+<text x="132" y="864" font-size="14" font-family="Menlo, Consolas, monospace" fill="#1f2328" text-anchor="start">transform/activations</text>
+<path d="M191 873V884" fill="none" stroke="#1f2328" stroke-width="1.8" marker-end="url(#m)"/>
+<rect x="52" y="885" width="278" height="29" rx="6" fill="#eaf2fd" stroke="#257de0" stroke-width="1.2"/>
+<text x="60" y="905" font-size="13" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#57606a" text-anchor="start">processor</text>
+<text x="132" y="905" font-size="14" font-family="Menlo, Consolas, monospace" fill="#1f2328" text-anchor="start">transform/resource</text>
+<path d="M191 914V925" fill="none" stroke="#1f2328" stroke-width="1.8" marker-end="url(#m)"/>
+<rect x="52" y="926" width="278" height="29" rx="6" fill="#eaf2fd" stroke="#257de0" stroke-width="1.2"/>
+<text x="60" y="946" font-size="13" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#57606a" text-anchor="start">exporter</text>
+<text x="132" y="946" font-size="14" font-family="Menlo, Consolas, monospace" fill="#1f2328" text-anchor="start">otlp_http/prometheus</text>
+<rect x="450" y="720" width="216" height="164" rx="6" fill="#fff" stroke="#57606a" stroke-width="1.5"/>
+<text x="466" y="748" font-size="17" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#1f2328" text-anchor="start" font-weight="700">Prometheus</text>
+<text x="652" y="748" font-size="14" font-family="Menlo, Consolas, monospace" fill="#57606a" text-anchor="end">:9090</text>
+<text x="466" y="780" font-size="14" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#1f2328" text-anchor="start">OTLP receiver</text>
+<text x="466" y="806" font-size="14" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#1f2328" text-anchor="start">delta のまま TSDB に保存</text>
+<text x="466" y="832" font-size="14" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#1f2328" text-anchor="start">保持期間 90日</text>
+<text x="466" y="860" font-size="13" font-family="Menlo, Consolas, monospace" fill="#57606a" text-anchor="start">/api/v1/otlp/v1/metrics</text>
+<rect x="738" y="720" width="110" height="164" rx="6" fill="#fff" stroke="#57606a" stroke-width="1.5"/>
+<text x="752" y="748" font-size="17" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#1f2328" text-anchor="start" font-weight="700">Grafana</text>
+<text x="752" y="772" font-size="14" font-family="Menlo, Consolas, monospace" fill="#57606a" text-anchor="start">:3000</text>
+<text x="752" y="806" font-size="14" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#1f2328" text-anchor="start">ブラウザで</text>
+<text x="752" y="827" font-size="14" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#1f2328" text-anchor="start">表示する</text>
+<path d="M346 802H448" fill="none" stroke="#1f2328" stroke-width="1.8" marker-end="url(#m)"/>
+<text x="397" y="774" font-size="14" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#1f2328" text-anchor="middle">OTLP/HTTP</text>
+<text x="397" y="792" font-size="13" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#1f2328" text-anchor="middle">（Protobuf）</text>
+<path d="M738 802H668" fill="none" stroke="#1f2328" stroke-width="1.8" marker-end="url(#m)"/>
+<text x="702" y="790" font-size="14" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#1f2328" text-anchor="middle">PromQL</text>
+</svg>
