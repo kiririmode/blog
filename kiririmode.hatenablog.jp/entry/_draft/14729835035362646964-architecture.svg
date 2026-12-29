@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="400" viewBox="0 0 1080 400" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="none" stroke="#0c0f0d" stroke-width="1.6" font-size="14">
+<rect width="1080" height="400" fill="#fff" stroke="none"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0c0f0d" stroke="none"/></marker></defs>
+<rect x="8" y="14" width="500" height="372" rx="10"/><rect x="620" y="14" width="452" height="372" rx="10"/>
+<g fill="#fff"><rect x="32" y="110" width="170" height="70" rx="6"/><rect x="644" y="110" width="176" height="70" rx="6"/><rect x="872" y="110" width="176" height="70" rx="6"/><rect x="872" y="264" width="176" height="70" rx="6"/></g>
+<rect x="290" y="110" width="194" height="70" rx="6" fill="#ffd6e0" stroke-width="2.6"/>
+<rect x="290" y="264" width="194" height="92" rx="6" stroke-dasharray="5 5"/>
+<g marker-end="url(#a)"><path d="M202 145H288"/><path d="M484 145H642"/><path d="M820 145H870"/><path d="M960 262V182"/><path d="M387 180V262" stroke-dasharray="5 5"/></g>
+<g fill="#0c0f0d" stroke="none">
+<g font-weight="700"><text x="28" y="44">ユーザー環境</text><text x="640" y="44">集める側</text></g>
+<g text-anchor="middle">
+<g font-weight="700"><text x="117" y="140">Claude Code</text><text x="387" y="140">hook のスクリプト</text><text x="732" y="140">Collector</text><text x="960" y="140">Prometheus</text><text x="960" y="294">Grafana</text><text x="387" y="290">ここで捨てる</text></g>
+<g font-size="12"><text x="117" y="162">Skill が起動する</text><text x="387" y="162">必要な項目だけを取り出す</text><text x="732" y="162">決めた属性だけを通す</text><text x="960" y="162">90日分を保存する</text><text x="960" y="316">Skill ごとの回数を見る</text>
+<text x="387" y="314">プロンプト、Skill の引数</text><text x="387" y="336">セッション ID</text>
+<text x="245" y="136">hook の入力</text><text x="846" y="136">渡す</text><text x="1006" y="228">問い合わせる</text></g>
+<g font-size="13" font-weight="700"><text x="564" y="94">Skill 名</text><text x="564" y="114">呼び出し方</text><text x="564" y="134">「+1」</text></g>
+</g></g></svg>
