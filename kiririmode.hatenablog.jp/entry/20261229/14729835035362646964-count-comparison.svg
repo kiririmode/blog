@@ -3,11 +3,11 @@
 <rect x="24" y="22" width="14" height="14" rx="3" fill="#257de0"/><text x="46" y="35" font-size="14">hook で数えた起動数（実際の起動数と一致）</text>
 <rect x="414" y="22" width="14" height="14" rx="3" fill="#f47230"/><text x="436" y="35" font-size="14">標準 metrics: 使ったセッション数</text>
 <rect x="724" y="22" width="14" height="14" rx="3" fill="#00b894"/><text x="746" y="35" font-size="14">標準 metrics: 費用が増えた回数</text>
-<text x="280" y="126" text-anchor="end" font-weight="700">API を1回呼ぶ Skill</text><text x="280" y="148" text-anchor="end" font-size="12">1回の起動あたり</text>
+<text x="280" y="126" text-anchor="end" font-weight="700">決まった文を返すだけの Skill</text><text x="280" y="148" text-anchor="end" font-size="12">1回の起動でリクエスト1回</text>
 <path d="M300 72h276a4 4 0 0 1 4 4v28a4 4 0 0 1 -4 4H300z" fill="#257de0"/><text x="590" y="96" font-weight="700">4</text>
 <path d="M300 114h66a4 4 0 0 1 4 4v28a4 4 0 0 1 -4 4H300z" fill="#f47230"/><text x="380" y="138" font-weight="700">1</text>
 <path d="M300 156h276a4 4 0 0 1 4 4v28a4 4 0 0 1 -4 4H300z" fill="#00b894"/><text x="590" y="180" font-weight="700">4</text>
-<text x="280" y="288" text-anchor="end" font-weight="700">API を5回呼ぶ Skill</text><text x="280" y="310" text-anchor="end" font-size="12">1回の起動あたり</text>
+<text x="280" y="288" text-anchor="end" font-weight="700">Bash を4回実行する Skill</text><text x="280" y="310" text-anchor="end" font-size="12">1回の起動でリクエスト5回</text>
 <path d="M300 234h136a4 4 0 0 1 4 4v28a4 4 0 0 1 -4 4H300z" fill="#257de0"/><text x="450" y="258" font-weight="700">2</text>
 <path d="M300 276h66a4 4 0 0 1 4 4v28a4 4 0 0 1 -4 4H300z" fill="#f47230"/><text x="380" y="300" font-weight="700">1</text>
 <path d="M300 318h696a4 4 0 0 1 4 4v28a4 4 0 0 1 -4 4H300z" fill="#00b894"/><text x="1010" y="342" font-weight="700">10</text>
