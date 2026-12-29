@@ -2,7 +2,7 @@
 <rect width="1080" height="400" fill="#fff"/>
 <rect x="24" y="22" width="14" height="14" rx="3" fill="#257de0"/><text x="46" y="35" font-size="14">hook で数えた起動数（実際の起動数と一致）</text>
 <rect x="414" y="22" width="14" height="14" rx="3" fill="#f47230"/><text x="436" y="35" font-size="14">標準 metrics: 使ったセッション数</text>
-<rect x="724" y="22" width="14" height="14" rx="3" fill="#00b894"/><text x="746" y="35" font-size="14">標準 metrics: 費用が増えた回数</text>
+<rect x="724" y="22" width="14" height="14" rx="3" fill="#00b894"/><text x="746" y="35" font-size="14">標準 metrics: 費用が増えた回数（送信間隔1秒）</text>
 <text x="280" y="126" text-anchor="end" font-weight="700">決まった文を返すだけの Skill</text><text x="280" y="148" text-anchor="end" font-size="12">1回の起動でリクエスト1回</text>
 <path d="M300 72h276a4 4 0 0 1 4 4v28a4 4 0 0 1 -4 4H300z" fill="#257de0"/><text x="590" y="96" font-weight="700">4</text>
 <path d="M300 114h66a4 4 0 0 1 4 4v28a4 4 0 0 1 -4 4H300z" fill="#f47230"/><text x="380" y="138" font-weight="700">1</text>
