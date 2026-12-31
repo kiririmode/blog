@@ -69,6 +69,8 @@ front matterの更新、Mermaid図の画像化、付属ファイルを含む公�
 
 公開は、`kiririmode.hatenablog.jp/entry/YYYYMMDD/*.md`をmainへマージしたときに起きる。GitHub Actions（`.github/workflows/blog.yml`）がlintのあとblogsyncで、はてなブログのエントリを上書きする。成否は`publish`ジョブの「Post changed entries」ステップで、blogsyncのPUTが200を返しているかで確かめる。
 
+日時を指定して公開するときは、下書きの`Date`を公開したい時刻にし、`npm run prepare-publish -- <下書き> --keep-date`で公開準備をする。`Date`より前にマージすると、公開ジョブが、はてなブログの予約投稿として送る。
+
 注意: `_draft/`配下のファイルを直接コミット・プッシュしても公開されません。必ず`npm run prepare-publish`を実行してください。
 
 ## コンテンツガイドライン

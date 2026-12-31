@@ -6,6 +6,14 @@ on:
     paths:
       - "kiririmode.hatenablog.jp/entry/[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]/*.md"
       - "**/*.sh"
+  # PR では lint だけを動かし、公開しない（publish ジョブの if を参照）。
+  pull_request:
+    paths:
+      - "kiririmode.hatenablog.jp/entry/[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]/*.md"
+      - "**/*.sh"
+
+permissions:
+  contents: read
 
 jobs:
   textlint:
@@ -120,6 +128,7 @@ jobs:
     name: Publish to blog
     runs-on: ubuntu-latest
     needs: [textlint, markdownlint, shellcheck]
+    if: github.event_name == 'push'
     steps:
       # コミットをチェックアウト
       - name: Checkout the commit
@@ -139,7 +148,7 @@ jobs:
       - name: Setup blogsync
         if: steps.changed-files.outputs.any_changed == 'true'
         env:
-          BLOGSYNC_VER: v0.20.1
+          BLOGSYNC_VER: v0.21.1 # 予約投稿（Scheduled）は 0.21.0 から
         run: |
           mkdir bin
           curl \
@@ -163,6 +172,11 @@ jobs:
             default:
               local_root: ./
           EOF
+
+      # 公開日時が未来のエントリを、予約投稿の形にする
+      - name: Prepare entries for push
+        if: steps.changed-files.outputs.any_changed == 'true'
+        run: python3 scripts/prepare_push.py ${{ steps.changed-files.outputs.all_changed_files }}
 
       # 変更されたエントリを公開
       - name: Post changed entries
