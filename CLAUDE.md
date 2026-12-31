@@ -57,7 +57,7 @@ npm run lint path/to/file.md   # 特定のファイルをリント
 npm run upload-images kiririmode.hatenablog.jp/entry/_draft/123456.md
 ```
 
-本文の`![alt](./123456-figure.svg)`のようなローカルの画像参照を、フォトライフが返すURLに置き換える。画像は、`<entry_id>-`で始まる名前にして下書き置き場へ置く。
+本文の`![alt](./123456-figure.svg)`のようなローカルの画像参照を、フォトライフのURLに置き換える。元の大きさの画像（`_original`版）があれば、そのURLを使う。画像は、`<entry_id>-`で始まる名前にして下書き置き場へ置く。
 
 ### 公開準備と公開フロー
 
@@ -68,6 +68,8 @@ npm run prepare-publish kiririmode.hatenablog.jp/entry/_draft/123456.md
 front matterの更新、Mermaid図の画像化、付属ファイルを含む公開日のディレクトリへの移動をまとめて実行する。ローカルの画像参照が残っていると止まるので、先に`upload-images`を実行する。詳細は`python3 scripts/prepare_publish.py --help`を参照すること。
 
 公開は、`kiririmode.hatenablog.jp/entry/YYYYMMDD/*.md`をmainへマージしたときに起きる。GitHub Actions（`.github/workflows/blog.yml`）がlintのあとblogsyncで、はてなブログのエントリを上書きする。成否は`publish`ジョブの「Post changed entries」ステップで、blogsyncのPUTが200を返しているかで確かめる。
+
+日時を指定して公開するときは、下書きの`Date`を公開したい時刻にし、`npm run prepare-publish -- <下書き> --keep-date`で公開準備をする。`Date`より前にマージすると、公開ジョブが、はてなブログの予約投稿として送る。
 
 注意: `_draft/`配下のファイルを直接コミット・プッシュしても公開されません。必ず`npm run prepare-publish`を実行してください。
 
