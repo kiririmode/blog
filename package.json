@@ -8,7 +8,7 @@
     "lint": "sh -c 'textlint \"$@\" && markdownlint \"$@\"' --",
     "prepare-publish": "python3 scripts/prepare_publish.py",
     "upload-images": "python3 scripts/upload_images.py",
-    "publish": "blogsync push"
+    "publish": "sh -c 'python3 scripts/prepare_push.py \"$@\" && blogsync push \"$@\"' --"
   },
   "keywords": [],
   "author": "kiririmode",
