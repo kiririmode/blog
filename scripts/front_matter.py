@@ -14,6 +14,7 @@ JST = timezone(timedelta(hours=9))
 _FRONT_MATTER = re.compile(r"\A---\n(?P<body>.*?\n)---\n", re.DOTALL)
 _DATE_LINE = re.compile(r"^Date:[ \t]*(?P<value>.*)$", re.MULTILINE)
 _DRAFT_LINE = re.compile(r"^Draft:.*\n", re.MULTILINE)
+_SCHEDULED_LINE = re.compile(r"^Scheduled:.*\n", re.MULTILINE)
 _URL_LINE = re.compile(r"^URL:[ \t]*https?://[^/]+/entry/(?P<path>\S+)[ \t]*$", re.MULTILINE)
 
 
@@ -49,14 +50,21 @@ def publish(content: str, now: datetime | None) -> tuple[str, datetime]:
 
 
 def schedule(content: str, now: datetime) -> str:
-    """`Date` が now より後なら、`Draft: true` と `Scheduled: true` を足した content を返す。そうでなければ content を返す。"""
+    """`Date` が now より後なら、`Draft: true` と `Scheduled: true` を付けた content を返す。
+
+    now 以前なら、残っている予約の指定を外す。付けたまま送ると、公開済みのエントリが下書きに戻るためである。
+    """
     match = _FRONT_MATTER.match(content)
     if not match:
         raise ValueError("front matter が見つかりません（先頭が --- で始まっていません）")
-    date_match = _DATE_LINE.search(match.group("body"))
-    if not date_match or _parse_date(date_match.group("value")) <= now:
+    front_matter = match.group("body")
+    date_match = _DATE_LINE.search(front_matter)
+    is_future = date_match is not None and _parse_date(date_match.group("value")) > now
+    if not is_future and not _SCHEDULED_LINE.search(front_matter):
         return content
-    front_matter = _DRAFT_LINE.sub("", match.group("body")) + "Draft: true\nScheduled: true\n"
+    front_matter = _SCHEDULED_LINE.sub("", _DRAFT_LINE.sub("", front_matter))
+    if is_future:
+        front_matter += "Draft: true\nScheduled: true\n"
     return f"---\n{front_matter}---\n" + content[match.end():]
 
 

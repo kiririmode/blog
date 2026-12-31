@@ -45,6 +45,18 @@ class PreparePushTest(unittest.TestCase):
         self.assertEqual(future.read_text(encoding="utf-8"), text(future_date, "Draft: true\nScheduled: true\n"))
         self.assertEqual(past.read_text(encoding="utf-8"), text(past_date))
 
+    def test_already_scheduled_entry_is_unchanged_until_its_date_and_then_loses_the_flags(self) -> None:
+        flags = "Draft: true\nScheduled: true\n"
+        future_date = (datetime.now(JST) + timedelta(hours=1)).isoformat(timespec="seconds")
+        past_date = (datetime.now(JST) - timedelta(hours=1)).isoformat(timespec="seconds")
+        future, past = self.entry("1", text(future_date, flags)), self.entry("2", text(past_date, flags))
+
+        result = self.run_cli(future, past)
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(future.read_text(encoding="utf-8"), text(future_date, flags))
+        self.assertEqual(past.read_text(encoding="utf-8"), text(past_date))
+
     def test_date_without_timezone_is_read_as_jst(self) -> None:
         # 日本時間では1時間前。UTC とみなすと未来になる。
         past = self.entry("1", text((datetime.now(JST) - timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M:%S")))

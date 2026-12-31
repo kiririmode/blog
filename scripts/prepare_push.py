@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """blogsync push の直前に、公開済みエントリを点検し、公開日時が未来なら予約投稿の形にする。
 
-GitHub Actions の公開ジョブが、チェックアウトしたファイルに対して動かす。書き換えはコミットしない。
+GitHub Actions の公開ジョブと `npm run publish` が、送る直前に動かす。
 
 - `Date` が未来: front matter に `Draft: true` と `Scheduled: true` を足す。はてなブログは、この2つが揃った
-  エントリを `Date` の時刻に公開する。足さずに送ると、その場で公開される。
+  エントリを `Date` の時刻に公開する。足さずに送ると、その場で公開される恐れがある。
+- `Date` を過ぎたのに `Scheduled` が残っている: `Draft` と `Scheduled` を外す。
 - `URL` とファイルの場所が食い違う: 何も書き換えずに止まる。blogsync 0.21 以降は、公開済みエントリの URL を
   ファイルの場所に合わせて変えるためである。
 
@@ -28,23 +29,23 @@ def main() -> None:
     args = parser.parse_args()
 
     now = datetime.now(front_matter.JST)
-    scheduled: dict[Path, str] = {}
+    changed: dict[Path, str] = {}
     errors = []
     for entry in args.entries:
         try:
             content = entry.read_text(encoding="utf-8")
             front_matter.ensure_url_matches(content, entry)
             if (new_content := front_matter.schedule(content, now)) != content:
-                scheduled[entry] = new_content
+                changed[entry] = new_content
         except (OSError, ValueError) as e:
             errors.append(f"{entry}: {e}")
     if errors:
         print("\n".join(f"Error: {e}" for e in errors), file=sys.stderr)
         sys.exit(1)
 
-    for entry, content in scheduled.items():
+    for entry, content in changed.items():
         entry.write_text(content, encoding="utf-8")
-        print(f"予約投稿にします: {entry}")
+        print(f"予約の指定を直しました: {entry}")
 
 
 if __name__ == "__main__":
