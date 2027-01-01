@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 830" width="1400" height="830" role="img" aria-labelledby="seq-title seq-desc">
+<title id="seq-title">rex openを実行したときのRex同士のやり取り</title>
+<desc id="seq-desc">Macで実行したrex openの依頼をRex ServerがiPhoneのRexに転送する。iPhoneのRexはRemote Controlがオンなら受け付け、ファイルの場合はRex Serverから中身を受け取って、対応するアプリで開く。</desc>
+<style>text{font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;font-size:18px;fill:#232f3e}.b{font-weight:700}.s{font-size:15px;fill:#475467}.m{font-family:Menlo,Consolas,monospace;font-size:15px;fill:#232f3e}.node{fill:#fff;stroke:#98a2b3;stroke-width:1.4}.dev{fill:#f8fafc;stroke:#475467;stroke-width:1.5}.net{fill:none;stroke:#1d4ed8;stroke-width:1.5;stroke-dasharray:8 5}.main{fill:none;stroke:#1d4ed8;stroke-width:3.5}.http{fill:none;stroke:#0f766e;stroke-width:2.5}.ctl{fill:none;stroke:#667085;stroke-width:1.5;stroke-dasharray:5 5}.tb{fill:#1d4ed8;font-weight:700;font-size:15px}.tg{fill:#0f766e;font-weight:700;font-size:15px}.life{stroke:#98a2b3;stroke-width:1.4;stroke-dasharray:5 5}.act{fill:#dbe7fb;stroke:#1d4ed8;stroke-width:1}.call{fill:none;stroke:#232f3e;stroke-width:2}.ret{fill:none;stroke:#667085;stroke-width:2;stroke-dasharray:6 5}.frame{fill:none;stroke:#98a2b3;stroke-width:1.3}.tab{fill:#eef2f6;stroke:#98a2b3;stroke-width:1.3}</style><defs><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f766e"/></marker><marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#667085"/></marker><marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#232f3e"/></marker></defs>
+<rect width="1400" height="830" fill="#fff"/>
+<rect x="30" y="20" width="690" height="790" rx="6" class="dev"/>
+<rect x="30" y="20" width="34" height="34" rx="6" fill="#475467"/><g transform="translate(35.4,25.4) scale(0.963)" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19l18 0" /> <path d="M5 7a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v8a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1l0 -8" /></g>
+<text x="76" y="44" class="b">Mac</text>
+<rect x="1000" y="20" width="370" height="790" rx="6" class="dev"/>
+<rect x="1000" y="20" width="34" height="34" rx="6" fill="#475467"/><g transform="translate(1005.4,25.4) scale(0.963)" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-14" /> <path d="M11 4h2" /> <path d="M12 17v.01" /></g>
+<text x="1046" y="44" class="b">iPhone</text>
+<path d="M190 166V790" class="life"/>
+<path d="M560 166V790" class="life"/>
+<path d="M1180 166V790" class="life"/>
+<rect x="183" y="200" width="14" height="285" class="act"/>
+<rect x="553" y="215" width="14" height="255" class="act"/>
+<rect x="1173" y="280" width="14" height="490" class="act"/>
+<rect x="553" y="565" width="14" height="110" class="act"/>
+<rect x="75" y="74" width="230" height="92" rx="6" class="node"/><rect x="91" y="98" width="44" height="44" rx="6" fill="#c2410c"/><g transform="translate(98.0,105.0) scale(1.247)" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7l5 5l-5 5" /> <path d="M12 19l7 0" /></g><text x="149" y="116" class="b">rex open</text><text x="149" y="140" class="s">CLI</text>
+<rect x="450" y="74" width="220" height="92" rx="6" class="node"/><rect x="466" y="98" width="44" height="44" rx="6" fill="#1d4ed8"/><g transform="translate(473.0,105.0) scale(1.247)" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3" /> <path d="M3 15a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3l0 -2" /> <path d="M7 8l0 .01" /> <path d="M7 16l0 .01" /></g><text x="524" y="116" class="b">Rex Server</text><text x="524" y="140" class="s">常駐プロセス</text>
+<rect x="1060" y="74" width="240" height="92" rx="6" class="node"/><rect x="1076" y="98" width="44" height="44" rx="6" fill="#1d4ed8"/><g transform="translate(1083.0,105.0) scale(1.247)" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7l5 5l-5 5" /> <path d="M12 19l7 0" /></g><text x="1134" y="116" class="b">Rex</text><text x="1134" y="140" class="s">iOSアプリ</text>
+<path d="M197 222H553" class="call" marker-end="url(#k)"/><text x="375.0" y="210" text-anchor="middle">ファイルかURLを開く依頼</text><text x="375.0" y="244" text-anchor="middle" class="m" fill="#475467">client.perform</text>
+<path d="M567 290H1173" class="call" marker-end="url(#k)"/><text x="870.0" y="278" text-anchor="middle">依頼を転送</text><text x="870.0" y="312" text-anchor="middle" class="m" fill="#475467">client_perform_requested</text>
+<path d="M1187 330H1220V362H1190" class="call" marker-end="url(#k)"/>
+<text x="1168" y="352" text-anchor="end">Remote Controlが</text><text x="1168" y="375" text-anchor="end">オンか確認</text>
+<path d="M1173 420H567" class="ret" marker-end="url(#c)"/><text x="870.0" y="408" text-anchor="middle">受け付けた</text><text x="870.0" y="442" text-anchor="middle" class="m" fill="#475467">client.reply</text>
+<path d="M553 470H197" class="ret" marker-end="url(#c)"/><text x="375.0" y="458" text-anchor="middle">結果</text>
+<rect x="440" y="520" width="910" height="175" rx="4" class="frame"/><path d="M440 520H610V548H440z" class="tab"/><text x="452" y="540" class="s">ファイルの場合</text>
+<path d="M1173 585H567" class="call" marker-end="url(#k)"/><text x="870.0" y="573" text-anchor="middle">ファイルを要求</text>
+<path d="M567 655H1173" class="ret" marker-end="url(#c)"/><text x="870.0" y="643" text-anchor="middle">ファイルの中身</text>
+<path d="M1187 725H1220V757H1190" class="call" marker-end="url(#k)"/>
+<text x="1168" y="747" text-anchor="end">対応アプリで開く</text>
+</svg>
