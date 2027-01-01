@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-labelledby="rex-title rex-desc">
+<title id="rex-title">iPhone で Mac の localhost を開く仕組み</title>
+<desc id="rex-desc">iPhone のブラウザが自分の localhost につなぐと、Rex アプリが Tailscale の暗号化された通信で Mac の Rex サーバへ運び、Mac の中の Web サーバに届く。Tailscale の調整サーバは公開鍵とルールを配るだけで、通信の中身は通らない。</desc>
+<style>text{font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;font-size:18px;fill:#232f3e}.b{font-weight:700}.s{font-size:15px;fill:#475467}.m{font-family:Menlo,Consolas,monospace;font-size:15px;fill:#475467}.n{font-weight:700;font-size:15px;fill:#fff}
+.dev{fill:#f8fafc;stroke:#232f3e;stroke-width:1.5}.part{fill:#fff;stroke:#98a2b3;stroke-width:1.4}.key{fill:#e8f1fd;stroke:#1d4ed8;stroke-width:2}.flow{fill:none;stroke:#232f3e;stroke-width:2}.tun{fill:none;stroke:#1d4ed8;stroke-width:5}.aux{fill:none;stroke:#667085;stroke-width:1.5;stroke-dasharray:6 5}.num{fill:#232f3e}</style>
+<defs><marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#232f3e"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#667085"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker></defs>
+<rect width="1200" height="600" fill="#fff"/>
+<rect x="40" y="190" width="300" height="370" rx="10" class="dev"/><text x="60" y="222" class="b">iPhone</text>
+<rect x="660" y="190" width="500" height="370" rx="10" class="dev"/><text x="680" y="222" class="b">Mac</text>
+<path d="M440 75H190V187" class="aux" marker-end="url(#g)"/>
+<path d="M760 75H910V187" class="aux" marker-end="url(#g)"/>
+<path d="M190 326V437" class="flow" marker-end="url(#k)"/>
+<path d="M300 480H677" class="tun" marker-end="url(#t)"/>
+<path d="M780 440V329" class="flow" marker-end="url(#k)"/>
+<path d="M1030 440V288H893" class="flow" marker-end="url(#k)"/>
+<rect x="440" y="36" width="320" height="78" rx="8" class="part"/><text x="600" y="68" text-anchor="middle" class="b">Tailscaleの調整サーバ</text><text x="600" y="95" text-anchor="middle" class="s">公開鍵とアクセスのルールを配る</text>
+<rect x="80" y="246" width="220" height="80" rx="8" class="part"/><text x="190" y="280" text-anchor="middle" class="b">アプリ内ブラウザ</text><text x="190" y="306" text-anchor="middle" class="m">localhost:8766</text>
+<rect x="80" y="440" width="220" height="80" rx="8" class="key"/><text x="190" y="486" text-anchor="middle" class="b">Rexアプリ</text>
+<rect x="680" y="440" width="200" height="80" rx="8" class="key"/><text x="780" y="474" text-anchor="middle" class="b">Rexサーバ</text><text x="780" y="500" text-anchor="middle" class="m">:443</text>
+<rect x="680" y="246" width="210" height="80" rx="8" class="part"/><text x="785" y="280" text-anchor="middle" class="b">Webサーバ</text><text x="785" y="306" text-anchor="middle" class="m">127.0.0.1:8766</text>
+<rect x="940" y="440" width="180" height="80" rx="8" class="part"/><text x="1030" y="486" text-anchor="middle" class="b">Claude Code</text>
+<text x="1020" y="276" text-anchor="end" class="s">HTMLを作る</text>
+<circle cx="190" cy="380" r="13" class="num"/><text x="190" y="386" text-anchor="middle" class="n">1</text>
+<circle cx="360" cy="480" r="13" class="num"/><text x="360" y="486" text-anchor="middle" class="n">2</text>
+<circle cx="780" cy="384" r="13" class="num"/><text x="780" y="390" text-anchor="middle" class="n">3</text>
+<text x="500" y="452" text-anchor="middle" class="b">Tailscale</text><text x="500" y="516" text-anchor="middle" class="s">WireGuardで暗号化</text>
+</svg>
